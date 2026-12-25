@@ -87,8 +87,8 @@ permalink: /tutoring/
         display:inline-block;
         padding:0.8rem 1.4rem;
         border-radius:999px;
-        background:var(--burgundy);
-        color:white;
+        background:#7A1C2B;
+        color:#F8F6F1;
         text-decoration:none;
         font-weight:500;
       ">
