@@ -88,15 +88,7 @@ permalink: /tutoring/
       href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0RC3LpQzn4MiUnHpSnA5TONJ_ip4_lX9VY_CH4IgfYJdC95AOXopD49Vco6jjgestGEwspvuD_"
       target="_blank"
       rel="noopener"
-      style="
-        display:inline-block;
-        padding:0.8rem 1.4rem;
-        border-radius:999px;
-        background:var(--burgundy);
-        color:#F8F6F1;
-        text-decoration:none;
-        font-weight:500;
-      ">
+      class="btn-burgundy">
       Book a Tutoring session or Consultation
     </a>
   </div>
