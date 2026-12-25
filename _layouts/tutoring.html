@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <title>{{ page.title }} – Ágnes Judit Juhász</title>
@@ -7,22 +7,30 @@
 
   <style>
     :root {
-      --bg: #f5f7fc;
+      --bg: #F8F6F1;
       --text: #111827;
-      --muted: #4b5563;
-      --accent: #102a43;
-      --accent-light: #1f4f9a;
-      --border: #dde5f5;
+      --muted: #4B5563;
+      --heading: #0B2D6B;
+      --link: #1D56B3;
+      --slate: #5C6C7D;
+      --burgundy: #7A1C2B;
+      --accent: var(--heading);
+      --accent-light: var(--link);
+      --border: #DDD8CE;
       --max-width: 980px;
     }
 
     html[data-theme="dark"] {
-      --bg: #0f0f11;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #cdd5ff;
-      --accent-light: #9bb0ff;
-      --border: #2a2a2d;
+      --bg: #101318;
+      --text: #E8E4DC;
+      --muted: #9AA3B2;
+      --heading: #B8C7DC;
+      --link: #7AB0FF;
+      --slate: #526070;
+      --burgundy: #9E3A4B;
+      --accent: var(--link);
+      --accent-light: var(--heading);
+      --border: #262C36;
     }
 
     * {
@@ -90,7 +98,7 @@
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
-      color: var(--muted);
+      color: var(--slate);
       margin-bottom: 0.4rem;
     }
 
@@ -102,7 +110,7 @@
 
     .side-links a,
     .content a {
-      color: var(--accent-light);
+      color: var(--link);
       text-decoration: none;
     }
 
@@ -117,11 +125,15 @@
       left: 0;
       bottom: -0.05em;
       width: 100%;
-      height: 1px;
-      background-color: currentColor;
+      height: 1.5px;
+      background-color: var(--burgundy);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.2s ease;
+    }
+
+    .content p a:hover {
+      color: var(--burgundy);
     }
 
     .content p a:hover::after {
@@ -141,11 +153,15 @@
       left: 0;
       bottom: -0.05em;
       width: 100%;
-      height: 1px;
-      background-color: currentColor;
+      height: 1.5px;
+      background-color: var(--burgundy);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.2s ease;
+    }
+
+    .side-links a:hover {
+      color: var(--burgundy);
     }
 
     .side-links a:hover::after {
@@ -169,7 +185,7 @@
     }
 
     h1 {
-      color: var(--accent);
+      color: var(--heading);
       font-size: 1.7rem;
       line-height: 1.25;
       margin-bottom: 0.8rem;
@@ -177,7 +193,7 @@
 
     h2 {
       font-size: 0.9rem;
-      color: var(--accent-light);
+      color: var(--heading);
       text-transform: uppercase;
       letter-spacing: 0.16em;
       margin-bottom: 0.9rem;
@@ -236,7 +252,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      background: #ffffff;
+      background: #FFFFFF;
     }
 
     .calendar-embed iframe {
@@ -247,8 +263,8 @@
     }
 
     html[data-theme="dark"] .calendar-embed {
-      background: #111827;
-      border-color: #374151;
+      background: #151921;
+      border-color: #2D3542;
     }
 
     @media (max-width: 800px) {
@@ -278,7 +294,6 @@
       }
     }
 
-    /* Tutoring subject and support tables */
     .tutoring-table {
       width: 100%;
       margin: 1.2rem 0 1.5rem;
@@ -295,7 +310,7 @@
     }
 
     .tutoring-category {
-      color: var(--accent);
+      color: var(--heading);
       font-size: 0.93rem;
       font-weight: 600;
       line-height: 1.6;
