@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLG35H9DMP"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -15,36 +14,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <style>
-
-    /* colour variables (LIGHT mode) */
     :root {
-      --bg: #f5f7fc;
+      --bg: #F8F6F1;
       --text: #111827;
-      --muted: #4b5563;
-      --accent: #102a43;
-      --accent-light: #1f4f9a;
-      --border: #dde5f5;
+      --muted: #4B5563;
+      --heading: #0B2D6B;
+      --link: #1D56B3;
+      --navy: #0B2D6B;
+      --navy-light: #1D56B3;
+      --slate: #5C6C7D;
+      --burgundy: #7A1C2B;
+      --accent: var(--heading);
+      --accent-light: var(--link);
+      --border: #DDD8CE;
       --max-width: 980px;
     }
 
-    /* DARK mode colour variables */
     html[data-theme="dark"] {
-      --bg: #0f0f11;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #cdd5ff;
-      --accent-light: #9bb0ff;
-      --border: #2a2a2d;
+      --bg: #101318;
+      --text: #E8E4DC;
+      --muted: #9AA3B2;
+      --heading: #B8C7DC;
+      --link: #7AB0FF;
+      --navy: #5C93E8;
+      --navy-light: #7AB0FF;
+      --slate: #526070;
+      --burgundy: #9E3A4B;
+      --accent: var(--link);
+      --accent-light: var(--heading);
+      --border: #262C36;
     }
 
-    /* DARK mode sequence background style override */
     html[data-theme="dark"] .dna-seq-bg,
     html[data-theme="dark"] .protein-seq-bg {
       background: none;
       opacity: 0.08;
     }
 
-    /* DARK mode toggle button */
     #theme-toggle {
       position: fixed;
       top: 12px;
@@ -59,14 +65,12 @@
       cursor: pointer;
     }
 
-    /* global resets */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* body layout */
     body {
       font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       line-height: 1.75;
@@ -75,7 +79,6 @@
       padding: 3rem 1.5rem;
     }
 
-    /* MAIN content container */
     main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -83,14 +86,12 @@
       z-index: 1;
     }
 
-    /* two-COLUMN layout */
     .layout {
       display: flex;
       gap: 0rem;
       align-items: flex-start;
     }
 
-    /* left sidebar column */
     .sidebar {
       width: 280px;
       flex: 0 0 280px;
@@ -98,7 +99,6 @@
       border-right: 1px solid var(--border);
     }
 
-    /* sidebar AVATAR */
     .avatar img {
       max-width: 120px;
       height: auto;
@@ -106,17 +106,15 @@
       display: inline-block;
     }
 
-    /* name styling */
     .name {
       font-size: 1.5rem;
       font-weight: 500;
-      color: var(--accent);
+      color: var(--heading);
       margin-bottom: 0.5rem;
       line-height: 1.3;
       letter-spacing: 0.02em;
     }
 
-    /* role subtitles */
     .role {
       font-size: 0.95rem;
       color: var(--muted);
@@ -124,7 +122,6 @@
       line-height: 1.4;
     }
 
-    /* sidebar profile photo */
     .profile-photo {
       margin: 1.2rem 0 1.5rem 0;
     }
@@ -147,7 +144,6 @@
       }
     }
 
-    /* contact block layout */
     .contact-wrapper {
       display: flex;
       align-items: flex-start;
@@ -159,27 +155,25 @@
       flex: 0 1 auto;
     }
 
-    /* DNA illustration */
     .dna-illustration {
       margin: 0;
     }
-    
+
     .dna-illustration img {
       max-height: 105px;
       width: auto;
       opacity: 0.9;
     }
 
-    /* sidebar section label */
     .side-label {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
+      color: var(--slate);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
     }
 
-    /* sidebar links */
     .side-links {
       display: flex;
       flex-direction: column;
@@ -189,7 +183,7 @@
     .side-links a {
       display: inline-block;
       font-size: 0.92rem;
-      color: var(--accent-light);
+      color: var(--link);
       text-decoration: none;
       padding: 0.1rem 0;
       position: relative;
@@ -199,31 +193,32 @@
       margin-top: 0.3rem;
     }
 
-    /* LINK HOVER underline animation */
     .side-links a::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: -0.05em;
       width: 100%;
-      height: 1px;
-      background-color: currentColor;
+      height: 1.5px;
+      background-color: var(--burgundy);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.2s ease;
+    }
+
+    .side-links a:hover {
+      color: var(--burgundy);
     }
 
     .side-links a:hover::after {
       transform: scaleX(1);
     }
 
-    /* MAIN content column */
     .content {
       flex: 1 1 auto;
       padding-left: 1.5rem;
     }
 
-    /* section layout */
     section {
       margin-top: 2rem;
       padding-top: 1.5rem;
@@ -236,23 +231,20 @@
       border-top: none;
     }
 
-    /* section headings */
     h2 {
       font-size: 0.9rem;
-      color: var(--accent-light);
+      color: var(--heading);
       text-transform: uppercase;
       letter-spacing: 0.16em;
       margin-bottom: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* paragraph text */
     p {
       margin-bottom: 1rem;
       font-size: 0.96rem;
     }
 
-    /* bullet lists */
     ul {
       margin-left: 1.1rem;
       margin-bottom: 0.8rem;
@@ -264,7 +256,6 @@
       font-size: 0.95rem;
     }
 
-    /* muted text paragraphs */
     .muted-text {
       color: var(--muted);
       font-size: 0.9rem;
@@ -272,7 +263,7 @@
 
     .muted-text a {
       text-decoration: none;
-      color: var(--accent-light);
+      color: var(--link);
       position: relative;
     }
 
@@ -286,18 +277,21 @@
       left: 0;
       bottom: -0.05em;
       width: 100%;
-      height: 1px;
-      background-color: currentColor;
+      height: 1.5px;
+      background-color: var(--burgundy);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.2s ease;
+    }
+
+    .muted-text a:hover {
+      color: var(--burgundy);
     }
 
     .muted-text a:hover::after {
       transform: scaleX(1);
     }
 
-    /* SERVICES TABLE STYLES */
     .services-table {
       width: 100%;
       border-collapse: collapse;
@@ -317,14 +311,14 @@
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--muted);
+      color: var(--slate);
       font-weight: 600;
       border-bottom: 2px solid var(--border);
     }
 
     .services-table td.category {
       font-weight: 600;
-      color: var(--accent-light);
+      color: var(--heading);
       width: 32%;
       padding-right: 1rem;
     }
@@ -344,14 +338,13 @@
     }
 
     .services-table tr:hover {
-      background-color: rgba(0, 0, 0, 0.015);
+      background-color: rgba(37, 88, 153, 0.04);
     }
 
     html[data-theme="dark"] .services-table tr:hover {
-      background-color: rgba(255, 255, 255, 0.02);
+      background-color: rgba(142, 184, 240, 0.07);
     }
 
-    /* FOOTER styling */
     footer {
       max-width: var(--max-width);
       margin: 2rem auto 0;
@@ -362,7 +355,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* MOBILE layout adjustments */
     @media (max-width: 800px) {
       body {
         padding: 2.2rem 1.1rem;
@@ -424,7 +416,6 @@
       }
     }
 
-    /* Research environment logos */
     .research-environments {
       margin-top: 1.4rem;
       padding-top: 1rem;
@@ -500,7 +491,6 @@
       .logo-socialstyrelsen { height: 48px !important; }
     }
 
-    /* CONTACT form layout */
     #contact form {
       max-width: 520px;
       margin-top: 0.5rem;
@@ -524,7 +514,7 @@
       padding: 0.5rem 0.6rem;
       border-radius: 4px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #FFFFFF;
       font: inherit;
       line-height: 1.4;
     }
@@ -537,15 +527,17 @@
     #contact button[type="submit"] {
       padding: 0.5rem 1.2rem;
       border-radius: 999px;
-      border: 1px solid var(--accent-light);
-      background: var(--accent-light);
-      color: #ffffff;
+      border: 1px solid var(--burgundy);
+      background: var(--burgundy);
+      color: #F8F6F1;
       font-size: 0.9rem;
       cursor: pointer;
     }
 
     #contact button[type="submit"]:hover {
-      filter: brightness(0.95);
+      background: var(--link);
+      border-color: var(--link);
+      color: #F8F6F1;
     }
 
     #contact .form-note {
@@ -557,22 +549,21 @@
     html[data-theme="dark"] #contact input[type="text"],
     html[data-theme="dark"] #contact input[type="email"],
     html[data-theme="dark"] #contact textarea {
-      background: #111827;
-      border-color: #374151;
+      background: #151921;
+      border-color: #2D3542;
       color: var(--text);
     }
 
     html[data-theme="dark"] #contact input[type="text"]::placeholder,
     html[data-theme="dark"] #contact input[type="email"]::placeholder,
     html[data-theme="dark"] #contact textarea::placeholder {
-      color: #6b7280;
+      color: #6B7280;
     }
 
     html {
       scroll-behavior: smooth;
     }
 
-    /* mRNA sequence background column */
     .dna-seq-bg {
       position: fixed;
       top: 0;
@@ -585,7 +576,7 @@
       overflow: hidden;
       display: flex;
       justify-content: center;
-      background: linear-gradient(to left, rgba(255,255,255,0.7), transparent);
+      background: linear-gradient(to left, rgba(248,246,241,0.85), transparent);
     }
 
     .dna-seq-track {
@@ -599,7 +590,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       line-height: 1.55;
-      color: #6b7280;
+      color: #5C6C7D;
       white-space: pre;
       display: flex;
       flex-direction: column;
@@ -612,7 +603,6 @@
       100% { transform: translateY(-50%); }
     }
 
-    /* protein sequence background column */
     .protein-seq-bg {
       position: fixed;
       top: 0;
@@ -625,7 +615,7 @@
       overflow: hidden;
       display: flex;
       justify-content: center;
-      background: linear-gradient(to right, rgba(255,255,255,0.7), transparent);
+      background: linear-gradient(to right, rgba(248,246,241,0.85), transparent);
     }
 
     .protein-seq-track {
@@ -639,7 +629,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.12em;
       line-height: 1.55;
-      color: #9ca3af;
+      color: #5C6C7D;
       white-space: pre;
       display: flex;
       flex-direction: column;
@@ -653,7 +643,6 @@
       100% { transform: translateY(0); }
     }
 
-    /* HERO banner */
     .hero {
       max-width: var(--max-width);
       margin: 0 auto 2rem auto;
@@ -662,7 +651,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       z-index: 1;
-      background: #000;
+      background: #0F2342;
     }
 
     .hero img {
@@ -678,8 +667,8 @@
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(0,0,0,0.28) 0%,
-        rgba(0,0,0,0.16) 35%,
+        rgba(15,35,66,0.5) 0%,
+        rgba(15,35,66,0.24) 35%,
         rgba(0,0,0,0.06) 70%,
         rgba(0,0,0,0) 100%
       );
@@ -692,9 +681,9 @@
       z-index: 2;
       width: 245px;
       padding: 0.8rem 0.9rem;
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.30);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F8F6F1;
+      background: rgba(15, 35, 66, 0.72);
+      border: 1px solid rgba(248, 246, 241, 0.18);
       border-radius: 10px;
       backdrop-filter: blur(4px);
     }
@@ -714,8 +703,8 @@
       .hero::after {
         background: linear-gradient(
           90deg,
-          rgba(0,0,0,0.78) 0%,
-          rgba(0,0,0,0.55) 48%,
+          rgba(15,35,66,0.88) 0%,
+          rgba(15,35,66,0.62) 48%,
           rgba(0,0,0,0.18) 100%
         );
       }
@@ -735,16 +724,13 @@
         font-size: 0.9rem;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-  <!-- DARK mode toggle button -->
   <button id="theme-toggle">Dark mode</button>
 
-  <!-- protein sequence background (LEFT column) -->
   <div class="protein-seq-bg">
     <div class="protein-seq-track">
       <div class="protein-seq-block">
@@ -833,7 +819,6 @@ DSD
     </div>
   </div>
 
-  <!-- DNA sequence background (RIGHT column) -->
   <div class="dna-seq-bg">
     <div class="dna-seq-track">
       <div class="dna-seq-block"></div>
@@ -841,7 +826,6 @@ DSD
     </div>
   </div>
 
-  <!-- HERO spatial transcriptomics banner -->
   <header class="hero">
     <img src="hero_spatial_montage.png" alt="Spatial transcriptomics visualisation">
 
@@ -855,21 +839,15 @@ DSD
     </div>
   </header>
 
-  <!-- main content wrapper -->
   <main>
 
-    <!-- two-column layout container -->
     <div class="layout">
 
-      <!-- sidebar (LEFT column) -->
       <aside class="sidebar">
 
-        <!-- profile photo -->
         <figure class="profile-photo">
-          <!-- <img src="profile.jpg" alt="Portrait of Ágnes Judit Juhász"> -->
         </figure>
 
-        <!-- contact links + DNA illustration -->
         <div class="contact-wrapper">
           <div class="contact-body">
             <div class="side-label">Contact</div>
@@ -882,7 +860,6 @@ DSD
             </div>
           </div>
 
-          <!-- sidebar DNA illustration -->
           <figure class="dna-illustration">
             <img src="dna.png" alt="DNA illustration">
           </figure>
@@ -890,10 +867,8 @@ DSD
 
       </aside>
 
-      <!-- MAIN content area -->
       <div class="content">
 
-        <!-- ABOUT -->
         <section>
           <h2>About</h2>
 
@@ -943,7 +918,6 @@ DSD
           </div>
         </section>
 
-        <!-- SERVICES & CONSULTING (TABLE LAYOUT) -->
         <section id="services">
           <h2>Services & Consulting</h2>
           <p>
@@ -1014,8 +988,8 @@ DSD
                 display: inline-block;
                 padding: 0.8rem 1.4rem;
                 border-radius: 999px;
-                border: 1px solid var(--accent-light);
-                color: var(--accent-light);
+                border: 1px solid var(--burgundy);
+                color: var(--burgundy);
                 text-decoration: none;
                 font-weight: 500;
                 font-size: 0.9rem;
@@ -1030,9 +1004,9 @@ DSD
                 display: inline-block;
                 padding: 0.8rem 1.4rem;
                 border-radius: 999px;
-                border: 1px solid var(--accent-light);
-                background: var(--accent-light);
-                color: #ffffff;
+                border: 1px solid var(--burgundy);
+                background: var(--burgundy);
+                color: #F8F6F1;
                 text-decoration: none;
                 font-weight: 500;
                 font-size: 0.9rem;
@@ -1042,20 +1016,18 @@ DSD
           </div>
         </section>
 
-        <!-- TUTORING TEASER -->
         <section id="tutoring">
           <h2>Tutoring & Academic Support</h2>
           <p>
             Looking for 1-on-1 coaching? I offer tailored online tutoring, exam preparation, and academic mentorship in biomedical, clinical, and life sciences (available in English, Hungarian, and Swedish).
           </p>
           <div style="margin-top: 1rem;">
-            <a href="/tutoring/" style="display:inline-block; padding:0.5rem 1.2rem; border-radius:999px; border:1px solid var(--accent-light); color:var(--accent-light); text-decoration:none; font-size:0.9rem; font-weight:500;">
+            <a href="/tutoring/" style="display:inline-block; padding:0.5rem 1.2rem; border-radius:999px; border:1px solid var(--burgundy); color:var(--burgundy); text-decoration:none; font-size:0.9rem; font-weight:500;">
               View full tutoring details, subjects & bookings →
             </a>
           </div>
         </section>
 
-        <!-- CONTACT FORM -->
         <section id="contact">
           <h2>Contact</h2>
           <p>If you would like to get in touch for consulting projects or professional inquiries, you can send a message using the form below.</p>
@@ -1086,24 +1058,20 @@ DSD
           </form>
         </section>
 
-      </div><!-- end .content -->
+      </div>
 
-    </div><!-- end .layout -->
+    </div>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     © 2025 Ágnes J. Juhász — <span id="updated"></span>
   </footer>
 
-<!-- DARK mode script -->
 <script>
-  // toggle button 
   const toggle = document.getElementById('theme-toggle');
   const root = document.documentElement;
 
-  // toggle click
   toggle.addEventListener('click', () => {
     const isDark = root.getAttribute('data-theme') === 'dark';
     root.setAttribute('data-theme', isDark ? 'light' : 'dark');
@@ -1118,14 +1086,11 @@ DSD
   }
 </script>
 
-<!-- FOOTER timestamp & SEQ - mRNA formatting -->
 <script>
-  // update footer with last-modified date
   const d = new Date();
   document.getElementById('updated').textContent =
     `Last updated: ${d.toLocaleString('en-GB', { month: 'long', year: 'numeric' })}`;
 
-  // generate and format DNA sequence block
   (function() {
     const rawDNA = `
 CTCAAAAGTCTAGAGCCACCGTCCAGGGAGCAGGTAGCTGCTGGGCTCCGGGGACACTTTGCGTTCGGGC
