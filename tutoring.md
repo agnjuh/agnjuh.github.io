@@ -18,12 +18,6 @@ permalink: /tutoring/
     project development.
   </p>
 
-  <p>
-    Sessions are available in English and Hungarian. Selected subjects,
-    including mathematics, programming and biomedical sciences, may also
-    be available in Swedish.
-  </p>
-
   <hr>
 
   <h2>Subjects</h2>
@@ -80,7 +74,7 @@ permalink: /tutoring/
   </p>
 
   <p>
-    Payments for ongoing tutoring sessions can be made conveniently via <strong>Wise</strong> or <strong>Swish</strong> (for clients in Sweden), supporting international bank transfers and card payments globally).
+    Payments for ongoing tutoring sessions can be made conveniently via <strong>Wise</strong> (supporting international bank transfers and card payments globally).
   </p>
 
   <div style="margin: 1.5rem 0;">
